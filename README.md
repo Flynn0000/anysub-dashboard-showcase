@@ -7,10 +7,10 @@ API, and no live data**; it exists purely to present the design.
 It is a Vite + React app. Conversion from the original single-file HTML design
 is **phased, page by page**:
 
-- **Converted to React:** app shell (top bar, sidebar, workspace switcher, credits and
-  notification popovers) and the **Dashboard** page (KPI cards, projects table,
-  needs-attention list, activity chart, best-times heat map, insights menu).
-- **Still served from the legacy file:** Leads, Brand Mentions, Threads Tracker, Saved,
+- **Converted to React:** app shell, **Dashboard**, **Leads**, **Brand Mentions** and **Threads Tracker**
+  (charts, filters, drawers, modals, CSV export and motion included).
+
+- **Still served from the legacy file:** Saved,
   Projects, Reddit Native Post/Reply, Post Blueprint and Find Subreddits. They render
   from `public/dashboard.html` in an embedded frame (`?embed=1` hides its own chrome)
   until each page is ported.
