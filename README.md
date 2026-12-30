@@ -4,10 +4,19 @@ A standalone frontend showcase of the AnySub **"glide"** dashboard redesign.
 This is a separate project from the main staging app — it has **no backend, no
 API, and no live data**; it exists purely to present the design.
 
-It is a Vite + React app that renders the self-contained design
-(`public/dashboard.html`) inside a full-viewport iframe, so the design stays
-pixel-identical and its global CSS/JS can't conflict with anything. The design
-can be componentized into real React components incrementally later.
+It is a Vite + React app. Conversion from the original single-file HTML design
+is **phased, page by page**:
+
+- **Converted to React:** app shell (top bar, sidebar, workspace switcher, credits and
+  notification popovers) and the **Dashboard** page (KPI cards, projects table,
+  needs-attention list, activity chart, best-times heat map, insights menu).
+- **Still served from the legacy file:** Leads, Brand Mentions, Threads Tracker, Saved,
+  Projects, Reddit Native Post/Reply, Post Blueprint and Find Subreddits. They render
+  from `public/dashboard.html` in an embedded frame (`?embed=1` hides its own chrome)
+  until each page is ported.
+
+Source layout: `src/pages` (pages), `src/components` (shell and shared UI),
+`src/data` (mock data), `src/styles` (tokens, shell and dashboard CSS).
 
 ## Run locally
 
@@ -51,5 +60,5 @@ containing the domain.
 
 ## Updating the design
 
-The design lives in `public/dashboard.html`. Replace that file (it's a copy of
-`anysub-dashboard-demo.html`) and redeploy.
+Converted pages live in `src/`. Pages not yet converted still come from
+`public/dashboard.html`; edit that file for those and redeploy.
