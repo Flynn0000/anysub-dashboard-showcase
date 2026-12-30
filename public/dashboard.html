@@ -5572,6 +5572,14 @@ html body .notification-tabs button[aria-selected=true] .tab-count{background:rg
    a pinned header. (--pt-row mirrors the td height rule above.)
    ============================================================ */
 html body .dl-root .dl-projects{align-self:start!important;}
+/* Needs-attention matches the Projects card height: height:0 + min-height:100% makes
+   the card contribute nothing to the row's sizing (Projects drives it), then stretch
+   to fill the row; its list scrolls inside. */
+html body .dl-root .dl-grid{grid-template-rows:auto auto!important;align-content:start!important;}
+html body .dl-root .dl-attention{height:0!important;min-height:100%!important;overflow:hidden!important;align-self:stretch!important;}
+html body .dl-root .dl-attention .dl-queue{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a9c4c0 transparent;}
+html body .app .dl-root .dl-attention .dl-qrow{flex:0 0 auto!important;min-height:46px!important;max-height:none!important;padding-top:6px!important;padding-bottom:6px!important;}
+html body .dl-root .dl-attention .dl-filters{margin:10px 0 4px!important;}
 html body .dl-root .dl-projects .dl-tablewrap{flex:0 0 auto!important;}
 html body .dl-root .dl-projects .dl-tablescroll{
   --pt-row:max(52.5px, calc(var(--dl-row-h) * 1.02 + 1px));
