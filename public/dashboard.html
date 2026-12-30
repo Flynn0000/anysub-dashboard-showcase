@@ -5454,26 +5454,38 @@ html body .app .dl-root .dl-attention .dl-qrow{min-height:52px!important;max-hei
 #open-brief .ib-mark svg{height:25px!important;width:25px!important;overflow:visible;}
 #open-brief .ib-spark-lg,#open-brief .ib-spark-sm{transform-box:fill-box;transform-origin:center;}
 #open-brief .ib-label{font-weight:620;}
-#open-brief .ib-badge{position:absolute;top:-6px;right:-5px;z-index:2;min-width:18px;height:18px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:linear-gradient(135deg,#6a5bf2,#8b5cf6);color:#fff;font-size:11px;font-weight:650;line-height:1;border:2px solid #eef0ff;box-shadow:0 2px 6px rgba(96,74,220,.4);font-variant-numeric:tabular-nums;}
+#open-brief .ib-badge{position:absolute;top:-7px;right:-6px;z-index:6;min-width:20px;height:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#241f4d;color:#fff;font-size:12px;font-weight:700;line-height:1;border:2px solid #fff;box-shadow:0 0 0 1px rgba(36,31,77,.15),0 2px 6px rgba(30,20,80,.5);font-variant-numeric:tabular-nums;}
 body .dl-head #open-brief{
-  position:relative;isolation:isolate;overflow:visible;display:inline-flex;gap:9px;align-items:center;
+  position:relative;isolation:isolate;overflow:visible!important;display:inline-flex;gap:9px;align-items:center;
   border-radius:24px;padding:0 16px 0 14px;height:42px;min-height:42px;white-space:nowrap;
   border:2px solid transparent!important;color:#2a2550!important;text-decoration:none;cursor:pointer;
   background:
-    linear-gradient(#ffffff,#f7f9ff) padding-box,
-    conic-gradient(from var(--ib-angle),#6a5bf2,#2bb3d6,#18c3a6,#ec5aa6,#8b5cf6,#6a5bf2) border-box!important;
-  box-shadow:0 2px 12px rgba(96,74,220,.18),0 1px 0 #fff inset!important;
+    linear-gradient(#ffffff,#ffffff) padding-box,
+    conic-gradient(from var(--ib-angle),
+      #ccd6e6 0deg,
+      #6a5bf2 22deg,#2bb3d6 48deg,#18c3a6 66deg,#ec5aa6 96deg,
+      #ccd6e6 124deg,#ccd6e6 202deg,
+      #6a5bf2 224deg,#2bb3d6 250deg,#18c3a6 268deg,#ec5aa6 298deg,
+      #ccd6e6 326deg,#ccd6e6 360deg) border-box!important;
+  box-shadow:0 1px 2px rgba(22,42,86,.07),0 7px 18px -9px rgba(40,60,110,.22),0 1px 0 #fff inset!important;
 }
+/* a soft iridescent light that trails the bright segment as it runs the border */
 body .dl-head #open-brief::after{
-  content:"";position:absolute;inset:-3px;z-index:-1;border-radius:26px;pointer-events:none;
-  background:conic-gradient(from var(--ib-angle),#6a5bf2,#2bb3d6,#18c3a6,#ec5aa6,#8b5cf6,#6a5bf2);
-  filter:blur(9px);opacity:.26;
+  content:"";position:absolute;inset:-9px!important;width:auto!important;transform:none!important;z-index:-1;border-radius:33px;pointer-events:none;
+  /* ring-only mask: the glow paints outside the pill and never tints the white fill */
+  padding:9px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  background:conic-gradient(from var(--ib-angle),
+    transparent 0deg,
+    #6a5bf2 22deg,#2bb3d6 55deg,#ec5aa6 96deg,transparent 126deg,
+    transparent 202deg,
+    #6a5bf2 224deg,#2bb3d6 257deg,#ec5aa6 298deg,transparent 328deg);
+  filter:blur(7px);opacity:.42;
 }
-body .dl-head #open-brief:hover{box-shadow:0 6px 20px rgba(96,74,220,.3),0 1px 0 #fff inset!important;transform:translateY(-1px);}
+body .dl-head #open-brief:hover{box-shadow:0 2px 4px rgba(22,42,86,.08),0 10px 22px -9px rgba(60,74,170,.3),0 1px 0 #fff inset!important;transform:translateY(-1px);}
 @media(prefers-reduced-motion:no-preference){
-  body .dl-head #open-brief{animation:ib-spin 7s linear infinite!important;}
-  body .dl-head #open-brief::after{animation:ib-spin 7s linear infinite,ib-glow 3.2s ease-in-out infinite;}
-  body .dl-head #open-brief:hover{animation:ib-spin 3.5s linear infinite!important;}
+  body .dl-head #open-brief{animation:ib-spin 5s linear infinite!important;}
+  body .dl-head #open-brief::after{animation:ib-spin 5s linear infinite,ib-glow 3.2s ease-in-out infinite;}
+  body .dl-head #open-brief:hover{animation:ib-spin 2.6s linear infinite!important;}
   body .dl-head #open-brief .ib-spark-lg{animation:ib-twinkle 4s ease-in-out infinite;}
   body .dl-head #open-brief .ib-spark-sm{animation:ib-twinkle-sm 4s ease-in-out .5s infinite;}
 }
@@ -5500,6 +5512,76 @@ body .dl-head #open-brief:hover{box-shadow:0 6px 20px rgba(96,74,220,.3),0 1px 0
     box-shadow:0 1px 0 var(--lq-line);}
   /* Threads: the tracker UI is inside a shadow root (#tt-host), so its sticky bar
      and active-tab colour are set in the component's own <style> instead. */
+}
+
+/* ============================================================
+   On-load reveal (2026-12-30): the page's major blocks ease up from
+   below each time a page renders. render() replaces #page's contents,
+   so these fresh nodes re-run the animation on every navigation.
+   Ends at transform:none so it never leaves a containing block that
+   would break the sticky elements. Reduced-motion users get it instantly.
+   ============================================================ */
+@keyframes dl-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* !important + #page specificity because the glide base disables these blocks'
+   entrance animation unconditionally (.dl-head,.dl-metrics,.dl-grid>* {animation:none!important}). */
+#page .dl-head,
+#page .dl-metrics,
+#page .bm-overview,
+#page #tt-host,
+#page .lq-mobile,
+#page .dl-grid>.dl-card,
+#page .lq-grid>*{
+  animation:dl-rise .55s cubic-bezier(.22,1,.36,1) both!important;
+  will-change:transform,opacity;
+}
+#page .dl-head{animation-delay:.02s!important}
+#page .dl-metrics,#page .bm-overview{animation-delay:.09s!important}
+#page #tt-host{animation-delay:.15s!important}
+#page .dl-grid>.dl-card:nth-child(1),#page .lq-grid>*:nth-child(1){animation-delay:.15s!important}
+#page .dl-grid>.dl-card:nth-child(2),#page .lq-grid>*:nth-child(2){animation-delay:.21s!important}
+#page .dl-grid>.dl-card:nth-child(3),#page .lq-grid>*:nth-child(3){animation-delay:.27s!important}
+#page .dl-grid>.dl-card:nth-child(4),#page .lq-grid>*:nth-child(4){animation-delay:.33s!important}
+@media(prefers-reduced-motion:reduce){
+  #page .dl-head,#page .dl-metrics,#page .bm-overview,#page #tt-host,
+  #page .lq-mobile,#page .dl-grid>.dl-card,#page .lq-grid>*{animation:none!important}
+}
+
+/* ============================================================
+   Notification popover tabs -> match the "Needs attention today"
+   flat pill switch (transparent row, solid-slate active pill); the
+   per-tab count keeps as a small chip that adapts to the pill.
+   ============================================================ */
+html body .notification-tabs,html body .notification-popover .notification-tabs{background:none!important;padding:0!important;margin:2px 14px 9px!important;gap:6px!important;border-bottom:0!important;}
+html body .notification-tabs button{
+  flex:0 0 auto!important;min-height:30px!important;padding:0 12px!important;gap:6px!important;
+  border:0!important;border-radius:20px!important;font-size:12.5px!important;font-weight:550!important;
+  color:#53706d!important;background:transparent!important;box-shadow:none!important;
+}
+html body .notification-tabs button:hover{background:#e7f0ec!important;color:#2f5d58!important;}
+html body .notification-tabs button[aria-selected=true]{background:#33434d!important;color:#fff!important;font-weight:600!important;box-shadow:none!important;}
+html body .notification-tabs .tab-count{background:#e7edf0!important;color:#4a5a63!important;font-size:10px!important;font-weight:600!important;min-width:0!important;padding:1px 6px!important;border-radius:9px!important;line-height:1.35!important;}
+html body .notification-tabs button[aria-selected=true] .tab-count{background:rgba(255,255,255,.24)!important;color:#fff!important;}
+
+/* Insight badge legibility: a touch larger so the count reads clearly even when
+   the running-light segment passes behind it. */
+#open-brief .ib-badge{min-width:21px;height:21px;font-size:12px;top:-8px;right:-7px;}
+
+/* ============================================================
+   Projects overview: show 4 projects, scroll the rest. The card sizes to its
+   content (no stretched empty space) and the table body scrolls past 4 rows with
+   a pinned header. (--pt-row mirrors the td height rule above.)
+   ============================================================ */
+html body .dl-root .dl-projects{align-self:start!important;}
+html body .dl-root .dl-projects .dl-tablewrap{flex:0 0 auto!important;}
+html body .dl-root .dl-projects .dl-tablescroll{
+  --pt-row:max(52.5px, calc(var(--dl-row-h) * 1.02 + 1px));
+  height:auto!important;
+  max-height:calc(var(--pt-row) * 4 + 42px)!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a9c4c0 transparent;
+}
+html body .dl-root .dl-projects .dl-table thead th{
+  position:sticky!important;top:0;z-index:4;background:#e4eeed!important;
 }
 </style></head>
 <body>
@@ -5547,7 +5629,7 @@ link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0
 clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>',
 doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/>',dl:'<path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',suitcase:'<rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M9 11v5M15 11v5"/>',glasses:'<circle cx="6.5" cy="14.5" r="3.5"/><circle cx="17.5" cy="14.5" r="3.5"/><path d="M10 14.5h4M3.2 13.5 5 7.5M20.8 13.5 19 7.5"/>',camera:'<path d="M3 9a2 2 0 0 1 2-2h2l1.5-2h7L17 7h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',battery:'<rect x="3" y="7.5" width="16" height="9" rx="2.5"/><path d="M21.5 10.5v3M11.5 9.5l-2 3h3l-2 3"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',play:'<path d="M7 4v16l13-8z"/>',
- refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M18.2 7A7 7 0 0 0 5.4 9M5.8 17a7 7 0 0 0 12.8-2"/>',
+ refresh:'<path d="M20 11a8 8 0 0 0-13.5-5.5L4 8m0 0V3m0 5h5M4 13a8 8 0 0 0 13.5 5.5L20 16m0 0v5m0-5h-5"/>',
  more:'<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
  pause:'<path d="M9 5v14M15 5v14"/>',
  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
