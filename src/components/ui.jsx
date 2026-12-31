@@ -16,52 +16,30 @@ export function ToastProvider({ children }) {
   return (
     <ToastCtx.Provider value={show}>
       {children}
-      {msg && createPortal(<div className="toast" role="status" key={msg}>{msg}</div>, document.body)}
-      <TooltipLayer />
+      {msg && createPortal(<div className="toast" role="status">{msg}</div>, document.body)}
     </ToastCtx.Provider>
   )
 }
 
-/* ---------- overlay plumbing ---------- */
-const LEAVE_MS = 190
-function useOverlay(onClose) {
-  const [leaving, setLeaving] = useState(false)
-  const last = useRef(null)
-  const close = useCallback(() => {
-    setLeaving((l) => {
-      if (!l) setTimeout(onClose, LEAVE_MS)
-      return true
-    })
-  }, [onClose])
-  useEffect(() => {
-    last.current = document.activeElement
-    const key = (e) => e.key === 'Escape' && close()
-    document.addEventListener('keydown', key)
-    return () => {
-      document.removeEventListener('keydown', key)
-      last.current?.isConnected && last.current.focus?.({ preventScroll: true })
-    }
-  }, [close])
-  return [leaving, close]
-}
-
 /* ---------- drawer ---------- */
-export function Drawer({ title, subtitle, onClose, children, footer, instant }) {
-  const [leaving, close] = useOverlay(onClose)
-  const ref = useRef(null)
-  useEffect(() => { ref.current?.focus({ preventScroll: true }) }, [])
+export function Drawer({ title, subtitle, onClose, children, footer }) {
+  useEffect(() => {
+    const key = (e) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', key)
+    return () => document.removeEventListener('keydown', key)
+  }, [onClose])
   return createPortal(
-    <div className={`ov${leaving ? ' leaving' : ''}${instant ? ' ov--instant' : ''}`} onMouseDown={(e) => e.target === e.currentTarget && close()}>
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}>
-        <header className="insight-header">
+    <div className="drawer-scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <aside className="drawer drawer--wide" role="dialog" aria-modal="true" aria-label={title}>
+        <div className="drawer-head">
           <div>
-            {subtitle && <span className="insight-eyebrow">{subtitle}</span>}
             <h2>{title}</h2>
+            {subtitle && <p className="drawer-sub">{subtitle}</p>}
           </div>
-          <button type="button" className="ib" onClick={close} aria-label="Close"><Icon name="x" size={16} stroke={2} /></button>
-        </header>
-        <div className="insight-scroll" key={title}>{children}</div>
-        {footer && <footer className="insight-footer">{footer}</footer>}
+          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close"><Icon name="x" size={16} /></button>
+        </div>
+        <div className="drawer-body">{children}</div>
+        {footer && <div className="drawer-foot">{footer}</div>}
       </aside>
     </div>,
     document.body,
@@ -70,54 +48,19 @@ export function Drawer({ title, subtitle, onClose, children, footer, instant }) 
 
 /* ---------- modal ---------- */
 export function Modal({ title, onClose, children, footer }) {
-  const [leaving, close] = useOverlay(onClose)
+  useEffect(() => {
+    const key = (e) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', key)
+    return () => document.removeEventListener('keydown', key)
+  }, [onClose])
   return createPortal(
-    <div className={`ov ov--center${leaving ? ' leaving' : ''}`} onMouseDown={(e) => e.target === e.currentTarget && close()}>
+    <div className="modal-scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal" role="dialog" aria-modal="true" aria-label={title}>
-        <div className="modal-head"><h2>{title}</h2><button type="button" className="ib" onClick={close} aria-label="Close"><Icon name="x" size={16} stroke={2} /></button></div>
+        <div className="drawer-head"><h2>{title}</h2><button type="button" className="icon-btn" onClick={onClose} aria-label="Close"><Icon name="x" size={16} /></button></div>
         <div className="modal-body">{children}</div>
-        {footer && <div className="modal-foot">{footer}</div>}
+        {footer && <div className="drawer-foot">{footer}</div>}
       </div>
     </div>,
-    document.body,
-  )
-}
-
-/* ---------- global tooltip (replaces native title bubbles) ---------- */
-export function TooltipLayer() {
-  const [tip, setTip] = useState(null)
-  useEffect(() => {
-    let timer = 0
-    const over = (e) => {
-      const el = e.target.closest?.('[title],[data-tip]')
-      if (!el) return
-      if (el.hasAttribute('title')) { el.dataset.tip = el.getAttribute('title'); el.removeAttribute('title') }
-      const text = el.dataset.tip
-      if (!text) return
-      clearTimeout(timer)
-      timer = setTimeout(() => {
-        const r = el.getBoundingClientRect()
-        setTip({ text, x: r.left + r.width / 2, y: r.top, bottom: r.bottom })
-      }, 120)
-    }
-    const out = (e) => { if (e.target.closest?.('[data-tip]')) { clearTimeout(timer); setTip(null) } }
-    const hide = () => { clearTimeout(timer); setTip(null) }
-    document.addEventListener('mouseover', over)
-    document.addEventListener('mouseout', out)
-    document.addEventListener('mousedown', hide)
-    window.addEventListener('scroll', hide, true)
-    return () => {
-      document.removeEventListener('mouseover', over)
-      document.removeEventListener('mouseout', out)
-      document.removeEventListener('mousedown', hide)
-      window.removeEventListener('scroll', hide, true)
-    }
-  }, [])
-  if (!tip) return null
-  const below = tip.y < 70
-  const left = Math.max(12, Math.min(window.innerWidth - 12, tip.x))
-  return createPortal(
-    <div className={`tooltip${below ? ' tooltip--below' : ''}`} role="tooltip" style={{ left, top: below ? tip.bottom + 8 : tip.y - 8 }}>{tip.text}</div>,
     document.body,
   )
 }

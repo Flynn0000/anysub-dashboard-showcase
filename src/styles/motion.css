@@ -1,96 +1,62 @@
-/* Motion layer, ported from the original dashboard.html:
-   page reveal (rise, staggered), boot entrance of top bar + sidebar, chart draw-ins,
-   popover "unfold", drawer/modal open + close, live scan dot, AI-button pulses. */
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fadeOut { to { opacity: 0; } }
-@keyframes openPanel { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
-@keyframes closePanel { to { opacity: 0; transform: translateX(22px); } }
-@keyframes unfold { from { opacity: 0; transform: translateY(-3px) scale(0.985); } to { opacity: 1; transform: none; } }
-@keyframes unfoldOut { to { opacity: 0; transform: scale(0.985); } }
-@keyframes noticeContent { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@keyframes sin { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
-@keyframes tin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-@keyframes ibMenuIn { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
-@keyframes actionMenuIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@keyframes tipIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* Motion: entrances, hover, chart draw-ins. Disabled under prefers-reduced-motion (see global.css). */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes growY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes drawLine { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes areaIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
-@keyframes proLive { 0% { box-shadow: 0 0 0 0 rgba(47, 185, 138, 0.55); } 70% { box-shadow: 0 0 0 7px rgba(47, 185, 138, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 185, 138, 0); } }
-@keyframes briefIntro { 0% { transform: scale(0.97); } 45% { transform: scale(1.055); } 73% { transform: scale(0.99); } 100% { transform: none; } }
-@keyframes ibBadgePop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
-@keyframes ibTwinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
-@keyframes ibPing { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(4px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes scrimIn { from { opacity: 0; } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } }
+@keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(47,185,133,.45); } 50% { box-shadow: 0 0 0 5px rgba(47,185,133,0); } }
 
-/* ----- boot: sidebar slides in, top bar items drop in ----- */
-.side { animation: sin 0.6s var(--panel-ease) both; }
-.top > * { animation: tin 0.5s var(--panel-ease) both; }
-.top > :nth-child(2) { animation-delay: 0.13s; } .top > :nth-child(3) { animation-delay: 0.16s; }
-.top > :nth-child(4) { animation-delay: 0.19s; } .top > :nth-child(5) { animation-delay: 0.22s; }
-.top > :nth-child(1) { animation-delay: 0.1s; }
+/* staggered card entrance */
+.dl-metrics, .dl-card, .panel, .reported, .overview-head { animation: fadeUp .55s var(--ease) both; }
+.dl-grid > :nth-child(2), .side-col > :nth-child(2), .tt-grid > :nth-child(2) { animation-delay: .06s; }
+.dl-grid > :nth-child(3), .side-col > :nth-child(3), .tt-grid > :nth-child(3) { animation-delay: .12s; }
+.dl-grid > :nth-child(4), .side-col > :nth-child(4), .tt-grid > :nth-child(4) { animation-delay: .18s; }
+.tt-grid > :nth-child(n+5) { animation-delay: .24s; }
+.dl-metrics { animation-delay: .04s; }
+.item, .dl-qrow, .dl-table tbody tr { animation: fadeUp .45s var(--ease) both; }
+.results > .item:nth-child(2), .dl-queue > :nth-child(2), .dl-table tbody tr:nth-child(2) { animation-delay: .04s; }
+.results > .item:nth-child(3), .dl-queue > :nth-child(3), .dl-table tbody tr:nth-child(3) { animation-delay: .08s; }
+.results > .item:nth-child(4), .dl-queue > :nth-child(4), .dl-table tbody tr:nth-child(4) { animation-delay: .12s; }
+.results > .item:nth-child(n+5) { animation-delay: .16s; }
+.tt-table tbody tr { animation: fadeUp .4s var(--ease) both; }
 
-/* ----- page reveal: children of the page rise in sequence ----- */
-.page.rise { animation: none; }
-.page.rise > * { animation: rise 0.6s var(--ease) both; }
-.page.rise > :nth-child(2) { animation-delay: 0.06s; }
-.page.rise > :nth-child(3) { animation-delay: 0.12s; }
-.page.rise > :nth-child(4) { animation-delay: 0.18s; }
-.page.rise > :nth-child(n + 5) { animation-delay: 0.24s; }
-.dl-metrics, .dl-card, .panel, .reported, .overview-head, .item, .dl-qrow, .tt-table tbody tr, .dl-table tbody tr { animation: none; }
+/* charts */
+.bar-col i, .plot-bar { animation: growY .7s var(--ease) both; }
+.bar-col:nth-child(n+6) i { animation-delay: .08s; }
+.plot-col:nth-child(2) .plot-bar { animation-delay: .04s; } .plot-col:nth-child(3) .plot-bar { animation-delay: .08s; }
+.plot-col:nth-child(4) .plot-bar { animation-delay: .12s; } .plot-col:nth-child(5) .plot-bar { animation-delay: .16s; }
+.plot-col:nth-child(6) .plot-bar { animation-delay: .2s; } .plot-col:nth-child(7) .plot-bar { animation-delay: .24s; }
+.meter i, .dl-sent-track i { transform-origin: left; animation: growX .8s var(--ease) both; }
+.line-cur, .plot-area svg path:last-child, .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawLine 1.2s var(--ease) .1s forwards; }
+.dl-chart svg path[fill^='url'], .plot-area svg path[fill^='url'] { animation: areaIn 1s ease .3s both; }
+.donut circle { animation: areaIn .6s ease both; }
+.dl-heat-btn { animation: pop .5s var(--ease) both; }
+.dl-heat-line:nth-child(3) .dl-heat-btn { animation-delay: .05s; } .dl-heat-line:nth-child(4) .dl-heat-btn { animation-delay: .1s; } .dl-heat-line:nth-child(5) .dl-heat-btn { animation-delay: .15s; }
+.chart-tip, .plot-tip, .select-menu, .pop, .ib-menu, .project-action-menu, .ws-menu { animation: pop .18s var(--ease) both; }
+.plot-tip { animation: none; }
 
-/* ----- charts ----- */
-.bar-col i, .plot-bar { transform-origin: bottom; animation: growY 0.6s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
-.bar-col:nth-child(n + 6) i { animation-delay: 0.05s; }
-.plot-col:nth-child(2) .plot-bar { animation-delay: 0.04s; } .plot-col:nth-child(3) .plot-bar { animation-delay: 0.08s; }
-.plot-col:nth-child(4) .plot-bar { animation-delay: 0.12s; } .plot-col:nth-child(5) .plot-bar { animation-delay: 0.16s; }
-.plot-col:nth-child(6) .plot-bar { animation-delay: 0.2s; } .plot-col:nth-child(7) .plot-bar { animation-delay: 0.24s; }
-.stack i, .meter i, .dl-sent-track i { transform-origin: left; animation: growX 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
-.line-cur, .plot-area svg path:last-child, .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawLine 1.4s var(--ease) 0.1s forwards; }
-.dl-chart svg path[fill^='url'], .plot-area svg path[fill^='url'] { animation: areaIn 1s ease 0.3s both; }
-.donut circle { animation: areaIn 0.6s ease both; transition: opacity 0.15s, stroke-width 0.15s; }
-.dl-heat-btn { animation: pop 0.5s var(--ease) both; transition: transform 0.18s var(--ease), box-shadow 0.18s; }
-.dl-heat-btn:hover { transform: scale(1.12); z-index: 2; position: relative; box-shadow: 0 8px 16px -6px rgba(10, 90, 92, 0.65); }
-.dl-heat-line:nth-child(3) .dl-heat-btn { animation-delay: 0.05s; } .dl-heat-line:nth-child(4) .dl-heat-btn { animation-delay: 0.1s; } .dl-heat-line:nth-child(5) .dl-heat-btn { animation-delay: 0.15s; }
-.bar-col:hover i { transform: scaleY(1.03); }
+/* overlays */
+.drawer-scrim, .modal-scrim { animation: scrimIn .22s ease both; }
+.modal { animation: modalIn .28s var(--ease) both; }
+.toast { animation: toastIn .25s var(--ease) both; }
 
-/* ----- popovers & menus ----- */
-.pop, .select-menu, .ws-menu { transform-origin: top; animation: unfold 0.15s var(--panel-ease) both; }
-.ib-menu { transform-origin: top right; animation: ibMenuIn 0.16s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
-.project-action-menu { animation: actionMenuIn 0.16s ease-out both; }
-.chart-tip { animation: none; }
-.notice-list { animation: noticeContent var(--panel-time) var(--panel-ease) both; }
-
-/* ----- live scan dot, refresh spin ----- */
-.dl-scan .dot { animation: proLive 2s infinite; }
-.scan-refresh.spin svg { animation: spin 0.8s linear infinite; }
-.dl-callout { position: relative; }
-
-/* ----- AI insights button ----- */
-.ai-btn { animation: aurora 6s linear infinite, briefIntro 0.55s 0.3s ease-out; }
-.ai-btn:hover { animation-duration: 2.6s, 0s; }
-.ai-count { animation: ibBadgePop 2s ease-in-out infinite; }
-.ai-mark { position: relative; }
-.ai-mark::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #2bb3d6; opacity: 0; animation: ibPing 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
-.ai-mark svg { position: relative; animation: ibTwinkle 4s ease-in-out infinite; }
-
-/* ----- hover / press feedback ----- */
-.dl-card, .panel { transition: box-shadow 0.25s; }
-.btn, .soft-btn, .select-btn, .chip, .dl-chip, .tab, .op, .scan-refresh, .icon-btn, .ni, .seg button, .page-btn { transition: background 0.18s, filter 0.18s, transform 0.15s, box-shadow 0.18s, border-color 0.18s, color 0.18s; }
-.btn:active:not(:disabled), .soft-btn:active:not(:disabled), .select-btn:active, .dl-chip:active, .tab:active, .op:active { transform: scale(0.97); }
+/* hover / press feedback */
+.dl-card, .panel { transition: box-shadow .25s, transform .25s; }
+.dl-card:hover, .panel:hover { box-shadow: 0 0 0 1px rgba(17,74,75,.06), 0 10px 26px -10px rgba(8,59,64,.28); }
+.btn, .soft-btn, .select-btn, .chip, .dl-chip, .tab, .op, .scan-refresh, .icon-btn, .ni { transition: background .18s, filter .18s, transform .15s, box-shadow .18s, border-color .18s; }
+.btn:active:not(:disabled), .soft-btn:active:not(:disabled), .select-btn:active, .dl-chip:active, .tab:active { transform: scale(.97); }
 .btn--primary:hover:not(:disabled) { transform: translateY(-1px); }
-.select-chev { transition: transform 0.2s var(--ease); }
+.select-chev { transition: transform .2s var(--ease); }
 [aria-expanded='true'] > .select-chev { transform: rotate(180deg); }
-.dl-status i { animation: proLive 2.4s ease-in-out infinite; }
+.dl-status i { animation: pulseDot 2.4s ease-in-out infinite; }
 .is-paused .dl-status i, .dl-status.off i { animation: none; }
-.dl-qrow { cursor: pointer; transition: background 0.18s; border-radius: 8px; }
-.dl-qrow:hover { background: #f4f8f8; }
-.item, .dl-table tbody tr, .tt-table tbody tr { transition: background 0.18s; }
-.item:hover { background: #d4efec33; }
-.community-item .meter i, .proj-row .meter i { transition: width 0.5s var(--ease); }
-.ni.on { animation: pop 0.3s var(--ease) both; }
-.pill-badge { animation: pop 0.4s var(--ease) 0.3s both; }
-.page-loading { min-height: 200px; }
+.community-item .meter i, .proj-row .meter i { transition: width .5s var(--ease); }
+.dl-table tbody tr, .tt-table tbody tr, .item { transition: background .18s; }
+.page.rise { animation: fadeUp .5s var(--ease) both; }
+.donut circle { transition: opacity .15s, stroke-width .15s; }
+.ni.on { animation: pop .3s var(--ease) both; }
+.pill-badge { animation: pop .4s var(--ease) .3s both; }

@@ -44,9 +44,7 @@ export default function Mentions({ workspace, space, navigate }) {
   const rerender = () => bump((n) => n + 1)
   const [selected, setSelected] = useState(() => new Set())
   const [openId, setOpenId] = useState(null)
-  const [composer, setComposer0] = useState(null)
-  const [swap, setSwap] = useState(false)
-  const setComposer = (v) => { setSwap(true); setComposer0(v) }
+  const [composer, setComposer] = useState(null)
   const [expanded, setExpanded] = useState(false)
   const patch = (p) => setS((cur) => { const n = { ...cur, ...p }; store.state = n; return n })
 
@@ -157,7 +155,7 @@ export default function Mentions({ workspace, space, navigate }) {
     setSelected(new Set())
     rerender()
   }
-  const open = (m) => { read.add(m.id); setOpenId(m.id); setSwap(false); setComposer0(null); setExpanded(false); rerender() }
+  const open = (m) => { read.add(m.id); setOpenId(m.id); setComposer(null); setExpanded(false); rerender() }
   const active = openId && mentions.find((m) => m.id === openId)
 
   const modeOptions = ['Brand', 'Competitor']
@@ -311,8 +309,7 @@ export default function Mentions({ workspace, space, navigate }) {
         <Drawer
           title="Mention details"
           subtitle={`${active.sub} · ${ageText(active.hours)} · ${active.project}`}
-          onClose={() => { setOpenId(null); setSwap(false); setComposer0(null) }}
-          instant={swap}
+          onClose={() => setOpenId(null)}
           footer={(
             <div className="draft-foot">
               <p>Drafts are published by you on Reddit. Nothing is posted automatically.</p>
@@ -345,8 +342,7 @@ export default function Mentions({ workspace, space, navigate }) {
         <Drawer
           title={`Draft Native ${composer === 'post' ? 'Post' : 'Reply'}`}
           subtitle={`${active.sub} · ${active.project}`}
-          onClose={() => { setOpenId(null); setSwap(false); setComposer0(null) }}
-          instant={swap}
+          onClose={() => setOpenId(null)}
           footer={(<><button type="button" className="btn" onClick={() => setComposer(null)}>Back</button><button type="button" className="btn btn--primary" onClick={() => { const t = store.drafts.get(`${active.id}:${composer}`); if (!t || !t.trim()) return toast('Write a draft first.'); navigator.clipboard?.writeText(t); toast('Draft copied') }}>Copy draft</button></>)}
         >
           <section className="source-card"><h3 className="muted-h">Source conversation</h3><h3 className="detail-title">{active.title}</h3></section>

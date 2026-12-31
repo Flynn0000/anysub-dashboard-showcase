@@ -189,6 +189,19 @@
 .ib-item strong { display: block; font-size: 13.5px; font-weight: 560; margin-top: 2px; }
 .ib-all { width: 100%; margin-top: 4px; height: 38px; border: 0; border-radius: 10px; background: #33434d; color: #fff; font-weight: 600; }
 .ib-all:hover { background: #26333b; }
+.drawer-scrim { position: fixed; inset: 0; z-index: 300; background: rgba(10, 30, 34, 0.35); display: flex; justify-content: flex-end; animation: fade 0.2s both; }
+.drawer { width: min(440px, 100%); height: 100%; overflow-y: auto; padding: 22px; background: #fff; box-shadow: -20px 0 50px -20px rgba(8, 59, 64, 0.4); animation: slide 0.3s var(--ease) both; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide { from { transform: translateX(30px); opacity: 0; } }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.drawer-head h2 { font-size: 20px; font-weight: 610; letter-spacing: -0.4px; }
+.brief { padding: 14px; margin-bottom: 10px; border-radius: 12px; border: 1px solid #e6eeed; background: #fff; }
+.brief--on { border-color: #33434d; }
+.brief small { color: var(--ink-2); font-size: 12px; }
+.brief h3 { margin: 4px 0 8px; font-size: 15px; font-weight: 590; }
+.brief p { font-size: 13px; color: var(--ink-2); }
+.brief p b { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
   .dl-grid { grid-template-columns: minmax(0, 1fr); }
