@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Icon from './Icon.jsx'
+import { BriefDrawer } from './dashboard/InsightDrawers.jsx'
 import { BRIEF_ITEMS } from '../data/workspaces.js'
 
-export default function InsightsMenu() {
+export default function InsightsMenu({ navigate }) {
   const [open, setOpen] = useState(false)
   const [pos, setPos] = useState({ top: 0, left: 0 })
   const [active, setActive] = useState(null)
@@ -53,24 +54,7 @@ export default function InsightsMenu() {
         </div>,
         document.body,
       )}
-      {active !== null && createPortal(
-        <div className="drawer-scrim" onClick={() => setActive(null)}>
-          <aside className="drawer" role="dialog" aria-label="AnySub Insights" onClick={(e) => e.stopPropagation()}>
-            <div className="drawer-head">
-              <h2>AnySub Insights</h2>
-              <button type="button" className="icon-btn" onClick={() => setActive(null)} aria-label="Close"><Icon name="x" size={16} /></button>
-            </div>
-            {BRIEF_ITEMS.map((b, i) => (
-              <article key={b.title} className={`brief${i === active ? ' brief--on' : ''}`}>
-                <small>{b.source}</small>
-                <h3>{b.title}</h3>
-                <p><b>Suggested action</b>{b.action}</p>
-              </article>
-            ))}
-          </aside>
-        </div>,
-        document.body,
-      )}
+      {active !== null && <BriefDrawer index={active} onClose={() => setActive(null)} navigate={navigate} />}
     </>
   )
 }

@@ -39,13 +39,13 @@ function SentimentBar({ project }) {
   )
 }
 
-function ActionMenu({ project, paused, anchor, onClose, onTogglePause, navigate, focusProject }) {
+function ActionMenu({ project, paused, anchor, onClose, onTogglePause, navigate, focusProject, onOpenProject }) {
   const ref = useRef(null)
   useDismiss(true, onClose, [ref, anchor])
   const rect = anchor.current.getBoundingClientRect()
   const run = (fn) => () => { onClose(); fn() }
   const items = [
-    ['eye', 'Open project overview', () => navigate('projects')],
+    ['eye', 'Open project overview', () => onOpenProject(project)],
     ['doc', 'Intelligence report', () => navigate('projects')],
     ['chart', 'View leads', () => navigate('leads')],
     ['at', 'View mentions', () => navigate('mentions')],
@@ -65,12 +65,12 @@ function ActionMenu({ project, paused, anchor, onClose, onTogglePause, navigate,
   )
 }
 
-function Row({ project, paused, togglePause, navigate, focusProject }) {
+function Row({ project, paused, togglePause, navigate, focusProject, onOpenProject }) {
   const [open, setOpen] = useState(false)
   const btn = useRef(null)
   const isPaused = paused.has(project.n)
   return (
-    <tr onClick={() => navigate('projects')} className={isPaused ? 'is-paused' : ''}>
+    <tr onClick={() => onOpenProject(project)} className={isPaused ? 'is-paused' : ''}>
       <td><span className="dl-pname">{project.n}</span></td>
       <td className="c"><span className={`dl-status${isPaused ? ' off' : ''}`} title={isPaused ? 'Monitoring paused' : 'Monitoring active'}><i /></span></td>
       <td className="c"><div className="dl-total"><b className="dl-total-value">{project.l}</b><Trend dir={project.lt[0]} pct={project.lt[1]} /></div></td>
@@ -81,13 +81,13 @@ function Row({ project, paused, togglePause, navigate, focusProject }) {
         <button type="button" ref={btn} className="project-action-button" aria-haspopup="menu" aria-expanded={open} aria-label={`Actions for ${project.n}`} onClick={() => setOpen((o) => !o)}>
           <Icon name="more" size={17} stroke={2.4} />
         </button>
-        {open && <ActionMenu project={project} paused={isPaused} anchor={btn} onClose={() => setOpen(false)} onTogglePause={() => togglePause(project.n)} navigate={navigate} focusProject={focusProject} />}
+        {open && <ActionMenu project={project} paused={isPaused} anchor={btn} onClose={() => setOpen(false)} onTogglePause={() => togglePause(project.n)} navigate={navigate} focusProject={focusProject} onOpenProject={onOpenProject} />}
       </td>
     </tr>
   )
 }
 
-export default function ProjectsTable({ projects, paused, setPaused, navigate, focusProject }) {
+export default function ProjectsTable({ projects, paused, setPaused, navigate, focusProject, onOpenProject }) {
   const togglePause = (name) => setPaused((s) => {
     const next = new Set(s)
     next.has(name) ? next.delete(name) : next.add(name)
@@ -109,7 +109,7 @@ export default function ProjectsTable({ projects, paused, setPaused, navigate, f
           </thead>
           <tbody>
             {projects.map((p) => (
-              <Row key={p.n} project={p} paused={paused} togglePause={togglePause} navigate={navigate} focusProject={focusProject} />
+              <Row key={p.n} project={p} paused={paused} togglePause={togglePause} navigate={navigate} focusProject={focusProject} onOpenProject={onOpenProject} />
             ))}
           </tbody>
         </table>

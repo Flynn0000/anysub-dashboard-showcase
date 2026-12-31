@@ -30,10 +30,10 @@ export const workspaces = [
     initials: 'SW',
     credits: 5990,
     projects: [
-      { n: 'LEVEL8 Cases', l: 72, lt: ['up', 20], m: 0, mt: ['flat', 0], se: [0, 0], tracked: 0 },
-      { n: 'Firmoo', l: 5, lt: ['down', 16.67], m: 4, mt: ['flat', 0], se: [1, 1], tracked: 0 },
-      { n: 'DDPAI', l: 56, lt: ['down', 12.5], m: 5, mt: ['down', 16.67], se: [1, 1], tracked: 0 },
-      { n: 'INIU shop', l: 27, lt: ['up', 22.73], m: 25, mt: ['up', 25], se: [1, 1], tracked: 0 },
+      { n: 'LEVEL8 Cases', l: 72, lt: ['up', 20], m: 0, mt: ['flat', 0], se: [0, 0], tracked: 0, c: 'Luggage', kw: ['carry-on', 'luggage', 'hardside'] },
+      { n: 'Firmoo', l: 5, lt: ['down', 16.67], m: 4, mt: ['flat', 0], se: [1, 1], tracked: 0, c: 'Eyewear', kw: ['prescription glasses', 'blue light'] },
+      { n: 'DDPAI', l: 56, lt: ['down', 12.5], m: 5, mt: ['down', 16.67], se: [1, 1], tracked: 0, c: 'Automotive', kw: ['dash cam', '4K dashcam'] },
+      { n: 'INIU shop', l: 27, lt: ['up', 22.73], m: 25, mt: ['up', 25], se: [1, 1], tracked: 0, c: 'Electronics', kw: ['power bank', 'USB-C charger'] },
     ],
     metrics: [[87, 32], [175, -51], [0, 0], [10, -44]],
     queue: [
@@ -49,8 +49,8 @@ export const workspaces = [
     initials: 'SN',
     credits: 8340,
     projects: [
-      { n: 'Daybreak', l: 15, lt: ['up', 0], m: 10, mt: ['up', 0], se: [1, 1], tracked: 0 },
-      { n: 'Trailbound', l: 14, lt: ['up', 0], m: 8, mt: ['up', 0], se: [1, 1], tracked: 0 },
+      { n: 'Daybreak', l: 15, lt: ['up', 0], m: 10, mt: ['up', 0], se: [1, 1], tracked: 0, c: 'Coffee', kw: ['decaf beans', 'pour-over'] },
+      { n: 'Trailbound', l: 14, lt: ['up', 0], m: 8, mt: ['up', 0], se: [1, 1], tracked: 0, c: 'Outdoor', kw: ['day pack', '20L backpack'] },
     ],
     metrics: [[29, 12], [18, 6], [2, 0], [1, -20]],
     queue: [

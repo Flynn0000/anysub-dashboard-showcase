@@ -3,7 +3,7 @@ import { useState } from 'react'
 const FILTERS = [['all', 'All'], ['risk', 'Risk'], ['lead', 'Lead'], ['mention', 'Mention']]
 const TAG = { risk: 'Risk', lead: 'Lead', mention: 'Mention' }
 
-export default function AttentionList({ queue }) {
+export default function AttentionList({ queue, onOpen }) {
   const [filter, setFilter] = useState('all')
   const rows = queue.filter(([kind]) => filter === 'all' || kind === filter)
   return (
@@ -19,7 +19,7 @@ export default function AttentionList({ queue }) {
       </div>
       <ul className="dl-queue">
         {rows.map(([kind, title, project, when]) => (
-          <li key={title} className="dl-qrow">
+          <li key={title} className="dl-qrow" tabIndex={0} role="button" onClick={() => onOpen([kind, title, project, when])} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen([kind, title, project, when]))}>
             <h3>{title}</h3>
             <span className={`dl-tag dl-tag--${kind}`}><i />{TAG[kind]}</span>
             <small>{project} · {when}</small>

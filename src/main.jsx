@@ -5,6 +5,7 @@ import './styles/global.css'
 import './styles/shell.css'
 import './styles/dashboard.css'
 import './styles/pages.css'
+import './styles/overlays.css'
 import './styles/motion.css'
 
 createRoot(document.getElementById('root')).render(

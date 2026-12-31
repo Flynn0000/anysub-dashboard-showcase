@@ -7,6 +7,7 @@ import ProjectsTable from '../components/dashboard/ProjectsTable.jsx'
 import AttentionList from '../components/dashboard/AttentionList.jsx'
 import ActivityChart from '../components/dashboard/ActivityChart.jsx'
 import HeatMap from '../components/dashboard/HeatMap.jsx'
+import { ConversationDrawer, ProjectModal } from '../components/dashboard/InsightDrawers.jsx'
 import ScanStatus from '../components/dashboard/ScanStatus.jsx'
 import { PERIODS } from '../data/workspaces.js'
 
@@ -15,6 +16,8 @@ const TABS = [['projects', 'Projects'], ['attention', 'Attention'], ['activity',
 export default function Dashboard({ workspace, navigate }) {
   const [period, setPeriod] = useState(7)
   const [section, setSection] = useState('projects')
+  const [alert, setAlert] = useState(null)
+  const [openProject, setOpenProject] = useState(null)
   const [paused, setPaused] = useState(() => new Set())
   const [chartProject, setChartProject] = useState(workspace.projects[0].n)
   const [heatProject, setHeatProject] = useState(workspace.projects[0].n)
@@ -34,7 +37,7 @@ export default function Dashboard({ workspace, navigate }) {
         <h1 className="dl-title">Welcome back, Muhammad</h1>
         <div className="dl-actions">
           <ScanStatus />
-          <InsightsMenu />
+          <InsightsMenu navigate={navigate} />
           <Select
             variant="page"
             value={period}
@@ -65,10 +68,11 @@ export default function Dashboard({ workspace, navigate }) {
             setPaused={setPaused}
             navigate={navigate}
             focusProject={focusProject}
+            onOpenProject={setOpenProject}
           />
         </section>
         <section className="dl-card" data-card="attention">
-          <AttentionList queue={workspace.queue} />
+          <AttentionList queue={workspace.queue} onOpen={setAlert} />
         </section>
         <section className="dl-card" data-card="activity">
           <ActivityChart
@@ -84,6 +88,8 @@ export default function Dashboard({ workspace, navigate }) {
           <HeatMap projects={workspace.projects} projectOptions={projectOptions} project={heatProject} setProject={setHeatProject} />
         </section>
       </div>
+      {alert && <ConversationDrawer item={alert} onClose={() => setAlert(null)} navigate={navigate} />}
+      {openProject && <ProjectModal project={openProject} paused={paused.has(openProject.n)} onClose={() => setOpenProject(null)} onActivity={() => focusProject(openProject.n, "activity")} />}
     </div>
   )
 }

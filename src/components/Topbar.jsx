@@ -62,7 +62,7 @@ function Notifications() {
               <button key={t} type="button" role="tab" className="chip" aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>
             ))}
           </div>
-          <ul className="notice-list">
+          <ul className="notice-list" key={tab}>
             {list.map((n) => (
               <li key={n.id} className={read.has(n.id) ? '' : 'unread'}>
                 <button type="button" onClick={() => setRead((r) => new Set(r).add(n.id))}>
