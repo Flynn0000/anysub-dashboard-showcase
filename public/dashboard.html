@@ -7584,7 +7584,7 @@ function drawAnalysis(){
  <section class="lq-panel lq-progress"><div class="lq-h"><h2>Lead progress</h2><span>${Math.round(progress)}% reviewed</span></div>
  <div class="lq-track" role="progressbar" aria-label="Leads reviewed" aria-valuemin="0" aria-valuemax="${count||1}" aria-valuenow="${reviewed}" aria-valuetext="${reviewed} of ${count} reviewed"><i style="width:${progress}%"></i></div>
  <div class="lq-split"><span>To review <b>${count-reviewed}</b></span><span>Reviewed <b>${reviewed}</b></span></div></section>
- <section class="lq-panel lq-intents"><div class="lq-h"><h2>Intent mix</h2></div>
+ <section class="lq-panel lq-intents"><div class="lq-h"><h2>Leads intent mix</h2></div>
  <div class="lq-stack" aria-hidden="true">${mix.map((v,i)=>`<i class="lq-c${i}" style="width:${count?100*v/count:0}%" data-tip-lead="${intents[i]} intent · ${v} ${v===1?'lead':'leads'} (${count?Math.round(v/count*100):0}%)"></i>`).join('')}</div>
  <div class="lq-legend">${intents.map((t,i)=>`<button class="lq-mix" data-mix="${i}" aria-pressed="${state.intent===t+' intent'}" aria-label="Filter by ${t.toLowerCase()} intent, ${mix[i]} leads" data-tip-lead="${t} intent · ${mix[i]} ${mix[i]===1?'lead':'leads'} (${count?Math.round(mix[i]/count*100):0}%)"><i class="lq-c${i}"></i>${t} <b>${mix[i]}</b></button>`).join('')}</div></section>
  <section class="lq-panel"><div class="lq-h"><h2>Leads by project</h2><span>${projectCounts.length} projects</span></div>
