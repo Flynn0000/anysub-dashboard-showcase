@@ -111,7 +111,7 @@ export default function ActivityChart({ projects, projectOptions, project, setPr
             <text key={i} x={x(i)} y={H - 8} textAnchor="middle" className="axis">{dayLabel(i, days)}</text>
           ))}
           {show.prev && <path d={smooth(prevPts)} className="line-prev" />}
-          {show.cur && <><path d={area} fill="url(#actArea)" /><path d={curPath} className="line-cur" pathLength="1" /></>}
+          {show.cur && <><path d={area} fill="url(#actArea)" /><path d={curPath} className="line-cur" /></>}
           {hover !== null && (
             <g>
               <line x1={x(hover)} x2={x(hover)} y1={PAD.t} y2={PAD.t + ih} className="crosshair" />
